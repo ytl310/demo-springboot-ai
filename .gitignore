@@ -1,0 +1,7 @@
+target/
+logs/
+*.iml
+.idea/
+.vscode/
+*.log
+application-local.yml
