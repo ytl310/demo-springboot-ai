@@ -14,7 +14,7 @@ spring:
 
 
     openai:
-      api-key: sk-9bb30cd3eef64ad790c963685a64c2d6 #修改为自己的key
+      api-key: xxxx #修改为自己的key
       base-url: https://api.deepseek.com/v1
       chat:
         options:
