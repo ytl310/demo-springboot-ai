@@ -14,7 +14,7 @@ spring:
 
 
     openai:
-      api-key: xxxx #修改为自己的key
+      api-key: sk-9bb30cd3eef64ad790c963685a64c2d6 #修改为自己的key
       base-url: https://api.deepseek.com/v1
       chat:
         options:
@@ -22,7 +22,7 @@ spring:
           temperature: 0.7
       embedding:
         # 对于 llama-server，API Key 可以留空或填任意值，llama-server走openai规范，不走ollama
-        api-key: "ollama"
+        api-key: "llama"
         #对于 llama-server(llama.cpp),必须加/v1路径
         base-url: http://localhost:11434/v1
 #        api-key: ${OPENAI_API_KEY} #因为目前DeepSeek还不支持embedding，所以embedding配置另外的，区别于上面的chat模型
