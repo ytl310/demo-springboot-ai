@@ -17,7 +17,9 @@ import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
+import org.springframework.ai.openai.http.okhttp.OpenAiHttpClientBuilderCustomizer;
+import java.time.Duration;
+import com.openai.core.Timeout;
 import java.util.List;
 
 /**
@@ -33,7 +35,21 @@ public class AiModelConfig {
 //        return builder.build();
 //    }  //修改为如下一个模型一个模型配置
 
+    
 
+    //不知道为啥embadding会出现超时，难道是请求本地的向量化模型网络超时，所以配置好超时时间，默认的OpenAiHttp时间不够
+    @Bean
+    public OpenAiHttpClientBuilderCustomizer timeoutCustomizer() {
+        return builder -> builder.timeout(
+            Timeout.builder()
+                .connect(Duration.ofSeconds(30))
+                .read(Duration.ofSeconds(180))
+                .write(Duration.ofSeconds(120))
+                .request(Duration.ofSeconds(300))
+                .build()
+        );
+    }
+    
     @Bean
     public ChatClient.Builder chatClientBuilder(@Qualifier("openAiChatModel") ChatModel chatModel) {
         return ChatClient.builder(chatModel);

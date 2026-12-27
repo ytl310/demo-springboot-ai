@@ -23,6 +23,7 @@ import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.ai.reader.tika.TikaDocumentReader;
 
 import java.time.Duration;
 import java.util.List;
@@ -104,7 +105,9 @@ public class RagController {
     @PostMapping("/load")
     public Boolean loadDocuments() {
         // Step 1: 读取文档并分块
-        MarkdownDocumentReader reader = new MarkdownDocumentReader("classpath:agent.md");
+        // MarkdownDocumentReader reader = new MarkdownDocumentReader("classpath:agent.md");
+        // PagePdfDocumentReader reader = new PagePdfDocumentReader("classpath:ytl.pdf");
+        TikaDocumentReader reader = new TikaDocumentReader("classpath:ytl.pdf");
         List<Document> documents = reader.get();
 
         // 使用 Token 分割器（适合长文本）
@@ -112,8 +115,8 @@ public class RagController {
         List<Character> defaultPunctuationMarks = List.of('。', '，', '！', '？',
                 '；', '：', '.', ',', '!', '?', ';', ':');
         TokenTextSplitter splitter = TokenTextSplitter.builder()
-                .withChunkSize(2000)
-                .withMinChunkSizeChars(1024)
+                .withChunkSize(800)
+                .withMinChunkSizeChars(400)
                 .withMinChunkLengthToEmbed(10)
                 .withMaxNumChunks(10000)
                 .withKeepSeparator(true)
