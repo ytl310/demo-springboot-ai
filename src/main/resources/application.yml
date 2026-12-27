@@ -21,7 +21,7 @@ spring:
           model: deepseek-v4-pro
           temperature: 0.7
       embedding:
-        # 对于 llama-server，API Key 可以留空或填任意值，llama-server走openai规范，不走ollama
+        # 对于 llama-server，API Key 可以留空或填任意值，llama-server走openai规范，不走ollama的
         api-key: "llama"
         #对于 llama-server(llama.cpp),必须加/v1路径
         base-url: http://localhost:11434/v1
