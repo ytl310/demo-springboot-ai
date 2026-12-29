@@ -140,7 +140,7 @@ public class RagServiceImpl implements RagService{
         List<Character> defaultPunctuationMarks = List.of('。', '，', '！', '？',
                 '；', '：', '.', ',', '!', '?', ';', ':');
         TokenTextSplitter splitter = TokenTextSplitter.builder()
-                .withChunkSize(500)
+                .withChunkSize(500)//决定可以分多少个召回文档块-List<Document>
                 .withMinChunkSizeChars(300)
                 .withMinChunkLengthToEmbed(10)
                 .withMaxNumChunks(10000)
