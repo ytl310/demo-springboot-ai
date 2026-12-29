@@ -19,7 +19,7 @@
 
     <properties>
         <java.version>21</java.version>
-        <spring-ai.version>2.0.0</spring-ai.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
         <spring-ai-search-advisor.version>2.0.0</spring-ai-search-advisor.version>
         <redisson.version>3.17.7</redisson.version>
     </properties>
@@ -121,6 +121,13 @@
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-tika-document-reader</artifactId>
         </dependency>
+        
+        <!-- 保证markdown和tika依赖的版本能是更高版本 -->
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark</artifactId>
+            <version>0.30.1</version>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.ai</groupId>
@@ -146,6 +153,18 @@
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
+        </dependency>
+        
+        <!-- 如果你想用 WebFlux
+        必须从 pom.xml 中移除 spring-boot-starter-web，让 Spring Boot 用 Netty 启动。
+        但你的项目里还有 RagController 等基于 Servlet 的接口，移除 spring-boot-starter-web 会导致这些接口无法工作 -->
+        <!-- <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-server-webflux</artifactId>
+        </dependency> -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
         </dependency>
 
         <!-- Test -->

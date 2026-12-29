@@ -37,14 +37,14 @@ public class AiModelConfig {
 
     
 
-    //不知道为啥embadding会出现超时，难道是请求本地的向量化模型网络超时，所以配置好超时时间，默认的OpenAiHttp时间不够
+    //调用embadding会出现超时，难道是请求本地的向量化模型网络超时，所以配置好超时时间，默认的OpenAiHttp时间不够
     @Bean
     public OpenAiHttpClientBuilderCustomizer timeoutCustomizer() {
         return builder -> builder.timeout(
             Timeout.builder()
-                .connect(Duration.ofSeconds(30))
-                .read(Duration.ofSeconds(180))
-                .write(Duration.ofSeconds(120))
+                .connect(Duration.ofSeconds(10))
+                .read(Duration.ofSeconds(60))
+                .write(Duration.ofSeconds(60))
                 .request(Duration.ofSeconds(300))
                 .build()
         );

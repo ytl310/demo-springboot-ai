@@ -1,0 +1,13 @@
+#注意每个接口之前得按###分隔
+@baseUrl=http://localhost:8080
+
+###
+POST {{baseUrl}}/search
+Content-Type:application/json
+{
+ "question":"荔湾数字赋能系统的解决方案"
+}
+
+###
+POST {{baseUrl}}/load
+Content-Type:application/json

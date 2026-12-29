@@ -6,7 +6,8 @@ spring:
   threads:
     virtual:
       enabled: true
-
+  
+    
   ai:
     chat:
       client:
@@ -14,7 +15,7 @@ spring:
 
 
     openai:
-      api-key: xxxx #修改为自己的key
+      api-key: xxxxx #修改为自己的key
       base-url: https://api.deepseek.com/v1
       chat:
         options:
@@ -27,11 +28,68 @@ spring:
         base-url: http://localhost:11434/v1
 #        api-key: ${OPENAI_API_KEY} #因为目前DeepSeek还不支持embedding，所以embedding配置另外的，区别于上面的chat模型
 #        base-url: https://api.openai.com/v1 #因为目前DeepSeek还不支持embedding，所以embedding配置另外的，区别于上面的chat模型
+#       modelscope download --model Qwen3-Embedding-0.6B-q8_0.gguf --local_dir E:\\qwen3.6-gguf---单个这样下载不了，报路径不对，只能浏览器单个下载了
+#       llama-server -m  E:\\qwen3.6-gguf\\Qwen3-Embedding-0.6B-q8_0.gguf --host 0.0.0.0 --port 11434 -ngl 0 -c 2048 -ub 2048 -b 2048 --threads 4  --threads-batch 4   --embeddings --pooling cls --cache-ram 0 --parallel 1  # --embeddings和--pooling cls 这个两个参数必须加上！
+       
+        # -c（--ctx-size）：默认值不是 32K
+        # 根据 llama.cpp 的文档，--ctx-size 的默认值通常是 4096，或者设为 0 时从模型元数据加载。它并不固定为 32K。32K 是 Qwen3-Embedding-0.6B 模型自身支持的最大上下文能力，但服务端启动时如果不显式指定 -c，并不会自动使用这个上限。
+
+        # -ub（--ubatch-size）：默认 512个token，正确
+        # 多个来源一致确认，物理批大小的默认值是 512。
+
+        # -b（--batch-size）：默认 2048，不是 512
+        # 逻辑批大小的默认值是 2048
+        
+        #--cache-ram 0 关闭无用的提示缓存，可以减少内存占用
+        
+        #--parallel 1 限制并行槽位，也可以减少内存占用
+        
         options:
           # 或者使用专门的 embedding 模型
            model: qwen3-embedding:0.6b  #
            dimensions: #256 嵌入维度256
-
+           
+    #mcp服务,注意claude code客户端配置：
+    # "my-mcp-server": {
+    #   "type": "http",
+    #   "url": "http://localhost:8080/mcp"
+    # }是在C:\Users\hp\.claude.json下-->claude mcp add --transport http --scope user my-mcp-server http://localhost:8080/mcp,
+    # 不是在C:\Users\hp\.claude\settings.json里
+    mcp:
+      server:
+        # 1. 协议类型：明确指定为 STREAMABLE (2.0 推荐，替代 SSE)
+        protocol: STREAMABLE
+        # 2. 服务元数据：握手时发送给客户端的信息
+        name: my-mcp-server
+        version: 1.0.0
+        instructions: "这是一个mcp的服务"
+        # 3. 传输层配置
+        streamable-http:
+          # 统一端点路径，默认为 /mcp
+          # 客户端连接地址将为 http://host:port/mcp
+          mcp-endpoint: /mcp
+        # 4. 能力开关：按需开启，避免暴露不必要的能力
+        capabilities:
+          tool: true      # 是否暴露工具
+          resource: false # 是否暴露资源
+          prompt: false   # 是否暴露提示词模板
+        # 5. 扫描配置：自动扫描 @McpTool 等注解
+        annotation-scanner:
+          enabled: true
+        # 6. 执行类型：SYNC (同步) 或 ASYNC (异步)
+        # 取决于你的 @McpTool 方法是阻塞还是响应式/CompletableFuture
+        type: SYNC 
+      # server:
+      #   enabled: true           # 启用 MCP Server（默认就是 true，但建议显式写出）
+      #   name: my-mcp-server
+      #   version: 1.0.0
+      #   #如果 @McpTool 方法返回 String、void、List 等普通类型 → 用 type: SYNC
+      #   #如果方法返回 Mono<String>、Mono<List<...>> 等响应式类型 → 用 type: ASYNC
+      #   type: SYNC          # 服务器类型，同步或异步
+      #   protocol: STATELESS # 协议类型：无状态模式--STATELESS(mcp-endpoint: /mcp/state),有状态--STREAMABLE(mcp-endpoint: /mcp)
+      #   streamable-http: #protocol: STATELESS是stateless，protocol: streamable-http
+      #     mcp-endpoint: /mcp/state # 自定义 MCP 端点路径
+          
     # Ollama配置（用于嵌入）
 #    ollama:
 #      base-url: http://localhost:11434
@@ -67,7 +125,7 @@ spring:
     redis:
       host: xxxx
       port: xxxx
-      password:
+      password: xxxx
 #      lettuce:
 #        pool:
 #          max-wait: 2000ms       # 调整为合理值，避免过多超时异常

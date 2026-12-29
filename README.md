@@ -7,7 +7,7 @@
 | 分类 | 技术 | 说明 |
 |---|---|---|
 | 基础框架 | Spring Boot **4.1.0** + Java **21** | 启用 JDK 虚拟线程（`spring.threads.virtual.enabled: true`） |
-| AI 框架 | Spring AI **2.0.0**（BOM 管理） | `spring-ai-client-chat`、`spring-ai-rag`、`spring-ai-starter-tool-search-advisor` |
+| AI 框架 | Spring AI **2.1.1**（BOM 管理） | `spring-ai-client-chat`、`spring-ai-rag`、`spring-ai-starter-tool-search-advisor` |
 | 对话模型 | DeepSeek（deepseek-v4-pro） | 通过 `spring-ai-starter-model-openai` 走 OpenAI 兼容协议（base-url 指向 DeepSeek） |
 | 嵌入模型 | 本地 llama-server（qwen3-embedding:0.6b） | `spring-ai-starter-model-ollama` + OpenAI 兼容端点；DeepSeek 不支持 embedding，故对话/嵌入模型分离 |
 | 向量存储 | Redis + RedisVectorStore | Jedis 客户端 + 自定义索引（`custom-index`），启动自动建索引 |

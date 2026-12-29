@@ -27,7 +27,7 @@ public class VectorStoreConfig {
      * 但spring.ai的RedisClient底层是jedis客户端，
      * 所以上面使用Lettuce连接池管理封装为RedisClient找不到，
      * 本来想使用jedispool连接池的，但是好像没有转为RedisClient，所以暂时只能使用单jedis
-     *
+     * 其中redis需要RediSearch 模块向量化引擎，docker镜像--redis/redis-stack:7.2.0，如果是redis8直接内置了(redis:8)
      *
      * 其中EmbeddingModel要明确注入@Qualifier("ollamaEmbeddingModel")为ollama的嵌入模型，
      * 不然默认走的是openai的嵌入模型
